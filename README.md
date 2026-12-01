@@ -1,6 +1,6 @@
 # PulseBoard AI
 
-[![CI](https://github.com/vejjeto/pulseboard-ai/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
+[![CI](https://github.com/vejjeto/kanflow-ai/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
 
 **PulseBoard AI** es un workspace Kanban e inteligencia de proyectos **standalone** construido con Next.js 15 (React Compiler habilitado), Drizzle ORM (`node:sqlite` WAL), búsqueda semántica determinística local de 64 dimensiones, TanStack Table v8 y flujos de IA validados con Zod. Ofrece *drag-and-drop* optimista en `0 ms` con rollback automático ante fallos de red, *Fractional Indexing* $O(1)$, detección en vivo de tareas duplicadas y observabilidad RFC 7807 sin requerir API keys externas en modo demo local (`/demo`).
 
