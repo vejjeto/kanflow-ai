@@ -21,6 +21,11 @@ function resolveDbPath(): string {
   if (!raw) {
     return path.resolve(process.cwd(), "data/app.db");
   }
+  if (/^postgres(?:ql)?:\/\//i.test(raw)) {
+    throw new Error(
+      "Unsupported DATABASE_URL protocol (postgres://). PulseBoard AI runs on node:sqlite WAL — use file:./data/app.db or :memory: with a persistent volume.",
+    );
+  }
   if (raw === ":memory:" || raw.startsWith("file::memory:")) {
     return ":memory:";
   }

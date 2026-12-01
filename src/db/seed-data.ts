@@ -315,7 +315,10 @@ const SEED_TASKS: SeedTask[] = [
     labelIds: ["lbl-backend", "lbl-infra"],
     subtasks: [
       { title: "Definir schema.ts para SQLite", completed: true },
-      { title: "Definir schema.pg.ts equivalente", completed: true },
+      {
+        title: "Configurar Dockerfile con volumen persistente",
+        completed: true,
+      },
     ],
   },
   {
