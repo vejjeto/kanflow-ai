@@ -102,15 +102,14 @@ const SEED_LABELS: SeedLabel[] = [
 ];
 
 function formatMonthDate(baseDate: Date, dayOffset: number): string {
-  const year = baseDate.getFullYear();
-  const month = baseDate.getMonth();
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const targetDay = Math.min(
-    Math.max(baseDate.getDate() + dayOffset, 1),
-    daysInMonth,
+  const target = new Date(
+    baseDate.getFullYear(),
+    baseDate.getMonth(),
+    baseDate.getDate() + dayOffset,
   );
-  const mm = String(month + 1).padStart(2, "0");
-  const dd = String(targetDay).padStart(2, "0");
+  const year = target.getFullYear();
+  const mm = String(target.getMonth() + 1).padStart(2, "0");
+  const dd = String(target.getDate()).padStart(2, "0");
   return `${year}-${mm}-${dd}`;
 }
 

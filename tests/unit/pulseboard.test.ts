@@ -541,4 +541,29 @@ describe("PulseBoard AI — Core & Integration Suite", () => {
       expect(translations.en[k].trim().length).toBeGreaterThan(0);
     }
   });
+
+  it("17. rate-limits POST /api/demo/reset per IP to prevent demo abuse", async () => {
+    const { POST: demoResetRoute } = await import("@/app/api/demo/reset/route");
+    const { clearRateLimits } = await import("@/lib/rate-limit");
+    clearRateLimits();
+
+    for (let i = 0; i < 5; i += 1) {
+      const res = await demoResetRoute(
+        new NextRequest("http://localhost:3004/api/demo/reset", {
+          method: "POST",
+          headers: { "x-forwarded-for": "198.51.100.99" },
+        }),
+      );
+      expect(res.status).toBe(200);
+    }
+
+    const limited = await demoResetRoute(
+      new NextRequest("http://localhost:3004/api/demo/reset", {
+        method: "POST",
+        headers: { "x-forwarded-for": "198.51.100.99" },
+      }),
+    );
+    expect(limited.status).toBe(429);
+    expect(limited.headers.get("Retry-After")).toBeTruthy();
+  });
 });
