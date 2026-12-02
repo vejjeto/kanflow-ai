@@ -1,7 +1,16 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  poweredByHeader: false,
+  output: "standalone",
   experimental: {
     reactCompiler: true,
+    optimizePackageImports: [
+      "lucide-react",
+      "@tanstack/react-table",
+      "@dnd-kit/core",
+      "@dnd-kit/sortable",
+      "@radix-ui/react-dialog",
+    ],
   },
   async headers() {
     return [

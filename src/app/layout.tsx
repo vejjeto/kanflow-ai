@@ -5,9 +5,22 @@ import { Providers } from "@/components/Providers";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
 export const metadata: Metadata = {
-  title: "FlowMind Kanban AI — Tablero inteligente con Fractional Indexing",
+  title: "KanFlow AI — Tablero Kanban Inteligente con Fractional Indexing",
   description:
-    "Gestión visual con Drag & Drop optimista a 0ms, vistas Kanban/Tabla/Calendario sincronizadas, desglose de objetivos con IA y detección de cuellos de botella.",
+    "Workspace de proyectos con Drag & Drop optimista a 0ms, vistas Kanban/Tabla/Calendario, búsqueda semántica y detección de tareas duplicadas.",
+  openGraph: {
+    title: "KanFlow AI — Tablero Kanban Inteligente con Fractional Indexing",
+    description:
+      "Workspace de proyectos con Drag & Drop optimista a 0ms, vistas Kanban/Tabla/Calendario, búsqueda semántica y detección de tareas duplicadas.",
+    type: "website",
+    locale: "es_ES",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "KanFlow AI — Tablero Kanban Inteligente con Fractional Indexing",
+    description:
+      "Workspace de proyectos con Drag & Drop optimista a 0ms, vistas Kanban/Tabla/Calendario, búsqueda semántica y detección de tareas duplicadas.",
+  },
 };
 
 const DARK_MODE_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("flowmind-theme")||localStorage.getItem("theme");if(t==="light"){document.documentElement.classList.remove("dark");}else{document.documentElement.classList.add("dark");}}catch(e){document.documentElement.classList.add("dark");}})();`;

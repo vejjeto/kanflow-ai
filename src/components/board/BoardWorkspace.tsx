@@ -21,17 +21,41 @@ import {
   Sparkles,
   Table2,
 } from "lucide-react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import type React from "react";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { AiDecomposeModal } from "./AiDecomposeModal";
-import { AiInsightsDrawer } from "./AiInsightsDrawer";
-import { CalendarView } from "./CalendarView";
 import { type BoardSnapshot, KanbanView } from "./KanbanView";
 import { NewTaskModal } from "./NewTaskModal";
-import { TableView } from "./TableView";
-import { TaskDetailDrawer } from "./TaskDetailDrawer";
 import { ToastBanner, type ToastMessage } from "./ToastBanner";
+
+const ViewSkeleton = () => (
+  <div className="space-y-3 p-4">
+    <div className="shimmer-block h-10 w-64 rounded-lg" />
+    <div className="shimmer-block h-80 rounded-xl" />
+  </div>
+);
+
+const AiDecomposeModal = dynamic(
+  () => import("./AiDecomposeModal").then((m) => m.AiDecomposeModal),
+  { ssr: false },
+);
+const AiInsightsDrawer = dynamic(
+  () => import("./AiInsightsDrawer").then((m) => m.AiInsightsDrawer),
+  { ssr: false },
+);
+const CalendarView = dynamic(
+  () => import("./CalendarView").then((m) => m.CalendarView),
+  { loading: () => <ViewSkeleton /> },
+);
+const TableView = dynamic(
+  () => import("./TableView").then((m) => m.TableView),
+  { loading: () => <ViewSkeleton /> },
+);
+const TaskDetailDrawer = dynamic(
+  () => import("./TaskDetailDrawer").then((m) => m.TaskDetailDrawer),
+  { ssr: false },
+);
 
 type ViewMode = "kanban" | "table" | "calendar";
 
